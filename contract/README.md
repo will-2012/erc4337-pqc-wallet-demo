@@ -14,14 +14,16 @@ npm ci --prefix contract
 npm run compile --prefix contract
 ```
 
-## Deploy EntryPoint
+## Deploy EntryPoint if needed
+
+If the target network already has an EntryPoint v0.8 supported by your bundler, set `ENTRY_POINT_ADDRESS` to its address and continue to [Deploy PQAccountFactory](#deploy-pqaccountfactory).
+
+Otherwise, deploy the official artifact and configure the bundler to recognize the new address as v0.8. [EntryPoint v0.8 release](https://github.com/eth-infinitism/account-abstraction/releases/tag/v0.8.0)
 
 ```sh
 ENTRY_POINT_ADDRESS=$(node contract/deploy-entrypoint.mjs)
 printf '%s\n' "$ENTRY_POINT_ADDRESS"
 ```
-
-The script uses the official EntryPoint v0.8 artifact and deploys it at a fresh address. The bundler must recognize that address as v0.8. To reuse an existing v0.8 deployment, set `ENTRY_POINT_ADDRESS` to its address. [EntryPoint v0.8 release](https://github.com/eth-infinitism/account-abstraction/releases/tag/v0.8.0)
 
 ## Deploy PQAccountFactory
 

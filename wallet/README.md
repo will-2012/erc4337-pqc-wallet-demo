@@ -17,8 +17,6 @@ npm run demo --prefix wallet -- slh-dsa-sha2-128s
 - `BUNDLER_RPC_URL` defaults to `http://127.0.0.1:3001/rpc`.
 - Use a funded, unlocked BSC account for the initial transfer. Set `FUNDER_ADDRESS` if the node lists multiple accounts.
 
-Use test BNB. The demo discards its PQ key on exit, so any remaining wallet funds cannot be recovered with the demo.
-
 ## Wallet flow
 
 1. [**Generate a PQ key pair.**](pq.mjs#L10 "generatePQSigner") Generate a fresh key pair and compute the public key hash used by the account. The private key stays in memory.
